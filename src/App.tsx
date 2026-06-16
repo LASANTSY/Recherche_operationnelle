@@ -126,8 +126,11 @@ export default function App() {
                 Ajuster la Matrice
               </button>
 
-              <div className="text-zinc-400 text-xs font-mono font-medium">
-                Estimation actuelle du cout: <span className="font-bold text-zinc-900">{activeStep?.totalCostBound ?? 0}</span>
+              <div className="text-zinc-400 text-xs font-mono font-medium flex items-center gap-2">
+                <span>Minorant du coût d'affectation :</span>
+                <span className="font-extrabold text-zinc-900 text-sm bg-zinc-50 border border-zinc-200 px-2 py-0.5 rounded">
+                  B = {activeStep?.totalCostBound ?? 0}
+                </span>
               </div>
             </div>
 

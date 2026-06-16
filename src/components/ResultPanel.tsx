@@ -191,13 +191,29 @@ export const ResultPanel: React.FC<ResultPanelProps> = ({
           </div>
         </div>
 
-        {/* Verification matching formula */}
-        <div className="text-xs bg-zinc-50 p-4 rounded border border-zinc-200 text-zinc-500 flex flex-col gap-1">
-          <div className="font-bold text-[10px] text-zinc-800 uppercase tracking-widest flex items-center gap-1.5 mb-1">
+        {/* Verification matching formula — explicit like the PDF */}
+        <div className="text-xs bg-zinc-50 p-4 rounded border border-zinc-200 flex flex-col gap-2">
+          <div className="font-bold text-[10px] text-zinc-800 uppercase tracking-widest flex items-center gap-1.5">
             <HelpCircle size={13} className="text-zinc-400" />
-            Vérification de Théorème :
+            Vérification :
           </div>
-          La somme des valeurs associées aux arcs du couplage optimal correspond formellement au minorant total accumulé par les réductions de lignes et de colonnes précurseurs ({optimalValue}). La condition de saturation de König est validée.
+          <p className="text-zinc-500">
+            La somme des valeurs des arêtes dans ce graphe d'affectation doit correspondre au coût minimal B trouvé précédemment.
+          </p>
+          <div className="font-mono text-sm font-bold text-zinc-900 flex flex-wrap items-center gap-1">
+            {Object.entries(optimalAssignment).map(([rowLabel, colLabel], idx) => {
+              const colIdx = getColIndexFromLabel(colLabel as string);
+              const cost = originalGrid[idx][colIdx];
+              return (
+                <span key={`verify-${idx}`}>
+                  {idx > 0 && <span className="text-zinc-400"> + </span>}
+                  <span>{rowLabel}{colLabel} = {cost}</span>
+                </span>
+              );
+            })}
+            <span className="text-zinc-400"> = </span>
+            <span className="text-red-600 font-extrabold text-base">{optimalValue}</span>
+          </div>
         </div>
 
         {/* Export / Actions panel */}

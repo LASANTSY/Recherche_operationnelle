@@ -7,7 +7,7 @@ interface StepDescriptionProps {
 }
 
 export const StepDescription: React.FC<StepDescriptionProps> = ({ step }) => {
-  const { title, description, totalCostBound } = step;
+  const { title, description, totalCostBound, columnMinimums, rowMinimums, uncoveredMin } = step;
 
   // Render contextual tip based on step title
   const getContextualTip = () => {
@@ -62,6 +62,42 @@ export const StepDescription: React.FC<StepDescriptionProps> = ({ step }) => {
           <span className="font-bold text-zinc-900 uppercase tracking-wide text-[10px] block mb-1">Note Méthodologique :</span> {getContextualTip()}
         </p>
       </div>
+
+      {/* Intermediate values display — shown when minima are present */}
+      {(columnMinimums && columnMinimums.length > 0) || (rowMinimums && rowMinimums.length > 0) ? (
+        <div className="flex flex-col gap-2 mt-1">
+          {columnMinimums && columnMinimums.length > 0 && (
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-bold text-red-600 font-mono uppercase tracking-wider">Min colonnes :</span>
+              <span className="font-mono font-bold text-red-600">
+                [{columnMinimums.join(', ')}]
+              </span>
+              <span className="text-zinc-400 font-mono">
+                (Σ = {columnMinimums.reduce((a, b) => a + b, 0)})
+              </span>
+            </div>
+          )}
+          {rowMinimums && rowMinimums.length > 0 && (
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-bold text-red-600 font-mono uppercase tracking-wider">Min lignes :</span>
+              <span className="font-mono font-bold text-red-600">
+                [{rowMinimums.join(', ')}]
+              </span>
+              <span className="text-zinc-400 font-mono">
+                (Σ = {rowMinimums.reduce((a, b) => a + b, 0)})
+              </span>
+            </div>
+          )}
+        </div>
+      ) : null}
+
+      {/* Uncovered minimum display */}
+      {uncoveredMin !== undefined ? (
+        <div className="flex items-center gap-2 mt-1 bg-red-50 border border-red-200 rounded px-3 py-2">
+          <span className="font-bold text-red-600 font-mono uppercase tracking-wider text-xs">Min non couvert :</span>
+          <span className="font-mono font-extrabold text-red-600 text-sm">{uncoveredMin}</span>
+        </div>
+      ) : null}
     </div>
   );
 };
